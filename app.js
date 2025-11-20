@@ -1,45 +1,55 @@
 const express = require('express');
+const app = express();
 const path = require('path');
-const nodemailer = require('nodemailer');
 require('dotenv').config();
 
-const app = express();
-app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, 'public')));
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-app.get('/', (req, res) => res.render('index'));
-app.get('/about', (req, res) => res.render('about'));
-app.get('/services', (req, res) => res.render('services'));
-app.get('/contact', (req, res) => res.render('contact'));
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public'), {
+  dotfiles: 'ignore',
+  etag: false,
+  maxAge: '1d',
+}));
 
-app.post('/contact', async (req, res) => {
-  const { name, email, message } = req.body;
-  const transporter = nodemailer.createTransport({
-    host: 'smtp.secureserver.net',
-    port: 465,
-    secure: true,
-    auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS
-    }
-  });
-
-  try {
-    await transporter.sendMail({
-      from: email,
-      to: process.env.EMAIL_USER,
-      subject: `New message from ${name}`,
-      text: message
-    });
-    res.send('Message sent successfully!');
-  } catch (err) {
-    console.error(err);
-    res.send('Failed to send message.');
-  }
+// Basic security headers
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('X-XSS-Protection', '1; mode=block');
+  next();
 });
 
-app.listen(3000, () => {
-  console.log('ITConsultingSite running at http://localhost:3000');
+const contactRoute = require('./routes/contact');
+app.use('/contact', contactRoute);
+
+// Other page routes
+app.get('/about', (req, res) => {
+  res.render('about');
+});
+
+app.get('/services', (req, res) => {
+  res.render('services');
+});
+
+app.get('/', (req, res) => {
+  res.render('index');
+});
+
+// 404 handler
+app.use((req, res, next) => {
+  res.status(404).render('404', { url: req.originalUrl });
+});
+
+// Error handler
+app.use((err, req, res, next) => {
+  console.error('Server error:', err);
+  res.status(500).render('error', { error: err });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
 });

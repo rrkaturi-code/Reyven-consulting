@@ -5,15 +5,36 @@
   <title>Reyven Consulting</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="/styles.css">
+  <!-- Google Fonts for modern typography -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<nav>
-  <div class="logo">Reyven</div>
-  <ul>
+<nav class="navbar" aria-label="Main Navigation">
+  <div class="logo">
+    <a href="/" aria-label="Reyven Home">
+      <img src="/images/logo.png" alt="Reyven Consulting Logo" style="height:40px;vertical-align:middle;">
+      <span style="font-family: 'Roboto', sans-serif; font-weight:700; font-size:1.5rem; margin-left:8px;">Reyven</span>
+    </a>
+  </div>
+  <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav-menu').classList.toggle('open')">
+    <span class="nav-toggle-icon">&#9776;</span>
+  </button>
+  <ul class="nav-menu">
     <li><a href="/">Home</a></li>
     <li><a href="/services">Services</a></li>
     <li><a href="/about">About</a></li>
     <li><a href="/contact">Contact</a></li>
   </ul>
 </nav>
+<script>
+  // Simple mobile nav toggle
+  document.addEventListener('DOMContentLoaded', function() {
+    var navToggle = document.querySelector('.nav-toggle');
+    if(navToggle) {
+      navToggle.addEventListener('click', function() {
+        document.querySelector('.nav-menu').classList.toggle('open');
+      });
+    }
+  });
+</script>

@@ -1,0 +1,17 @@
+{
+  "name": "it-consulting-website",
+  "version": "1.0.0",
+  "description": "Reyven Consulting website built with Express and EJS",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "rrkaturi-code",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ejs": "^3.1.9",
+    "nodemailer": "^6.9.4",
+    "dotenv": "^17.2.3"
+  }
+}

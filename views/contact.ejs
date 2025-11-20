@@ -1,16 +1,96 @@
-<%- include('header') %>
-<h2>Contact Us</h2>
-<form action="/contact/send" method="POST">
-  <label>First Name:</label>
-  <input type="text" name="firstName" required>
-  <label>Last Name:</label>
-  <input type="text" name="lastName" required>
-  <label>Email:</label>
-  <input type="email" name="email" required>
-  <label>Location:</label>
-  <input type="text" name="location" required>
-  <label>Message:</label>
-  <textarea name="message" rows="5" required></textarea>
-  <button type="submit">Send</button>
-</form>
-<%- include('footer') %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact | Reyven Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f4f4;
+      color: #222;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .contact-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #111;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #111;
+      color: #fff;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #333;
+    }
+
+    .success {
+      color: green;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .error {
+      color: red;
+      margin-top: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="contact-container">
+    <h1>Contact Reyven Consulting</h1>
+
+    <form action="/contact" method="POST">
+      <input type="text" name="name" placeholder="Your name" required />
+      <input type="email" name="email" placeholder="Your email" required />
+      <input type="text" name="address" placeholder="Your address" required />
+      <textarea name="message" placeholder="Your message" rows="6" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <% if (typeof success !== 'undefined') { %>
+      <p class="success"><%= success %></p>
+    <% } %>
+
+    <% if (typeof error !== 'undefined') { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+  </div>
+</body>
+</html>
